@@ -206,7 +206,21 @@ footer strong{color:white}
 </style>
 <style>html.direct-document .hero,html.direct-document #authorsSection{display:none}html.direct-document #librarySection{padding-top:18px}</style>
 <script>if(new URLSearchParams(location.search).has('doc') || /\/A\d+\.html$/i.test(location.pathname)) document.documentElement.classList.add('direct-document');</script>
-</head>
+<style>
+html.direct-document body{background:#fff}
+html.direct-document .topbar,html.direct-document .hero,html.direct-document #authorsSection,html.direct-document #loginPanel,html.direct-document #adminPanel,html.direct-document #notice,html.direct-document footer,html.direct-document #detailFilename,html.direct-document #detailShare,html.direct-document #backToLibrary,html.direct-document .viewer-note{display:none!important}
+html.direct-document #librarySection{padding:8px 0}
+html.direct-document .wrap{max-width:980px;padding:0 10px}
+html.direct-document #detailPanel{border:0;box-shadow:none;padding:8px 0;border-radius:0}
+html.direct-document .detail-header h2{font-size:19px;line-height:1.3;margin:8px 0 14px}
+html.direct-document .viewer{background:#fff;border:0;padding:0;margin:0;overflow:auto}
+html.direct-document .word-document{padding:8px 0;font-size:16px;line-height:1.6;border-radius:0;overflow:auto}
+html.direct-document .word-document img{display:block;max-width:100%;height:auto;margin:auto}
+html.direct-document .word-document table{width:100%;font-size:14px}
+html.direct-document .detail-actions{border-top:1px solid #ddd;margin-top:30px;padding-top:14px;display:block}
+html.direct-document #detailDownload{background:transparent;color:#175a87;padding:6px 0;border:0;border-radius:0;box-shadow:none;font-size:14px;text-decoration:underline}
+html.direct-document .permalink{display:block;font-size:13px;overflow-wrap:anywhere;color:#175a87;margin:10px 0}
+</style></head>
 
 <body>
 
@@ -367,7 +381,8 @@ footer strong{color:white}
   const BUCKET = "pei-anexos";
   const TABLE = "pei_documents";
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const directPublic = document.documentElement.classList.contains("direct-document");
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, directPublic ? {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}} : {});
   const $ = id => document.getElementById(id);
 
   let currentUser = null;
@@ -834,6 +849,12 @@ footer strong{color:white}
 
   async function renderDetail(doc) {
     selectedDocument = doc;
+    const actions = document.querySelector('.detail-actions');
+    $('detailPanel').appendChild(actions);
+    let permanent = document.getElementById('permanentLink');
+    if(!permanent){permanent=document.createElement('a');permanent.id='permanentLink';permanent.className='permalink';actions.appendChild(permanent);}
+    permanent.href=documentUrl(doc);permanent.textContent='Enlace: '+documentUrl(doc);
+
     document.documentElement.classList.add("direct-document");
 
     $("repositoryPanel").classList.add("hidden");
@@ -841,7 +862,7 @@ footer strong{color:white}
     $("detailPanel").classList.remove("hidden");
 
     $("detailTitle").textContent=doc.title || doc.file_name;
-    $("detailCategory").textContent=doc.category || "Anexo";
+    $("detailCategory").textContent="Anexo 4";
     $("detailFilename").textContent=doc.file_name || "";
 
     $("detailViewer").innerHTML="";
@@ -1095,7 +1116,7 @@ footer strong{color:white}
 
   // CAMBIOS DE SESIÓN E INICIO
 
-  client.auth.onAuthStateChange((_event,session)=>{
+  if (!directPublic) client.auth.onAuthStateChange((_event,session)=>{
     setTimeout(()=>updateSession(session),0);
   });
 
@@ -1105,6 +1126,7 @@ footer strong{color:white}
       return;
     }
 
+    if(directPublic){await loadDocuments();return;}
     const {data}=await client.auth.getSession();
     await updateSession(data.session);
   })();
