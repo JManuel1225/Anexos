@@ -1,0 +1,1115 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<script>history.replaceState(null,"",location.pathname+"?doc=554ba838-0c0d-4cda-80af-60da9c6a561c");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>Repositorio Digital PEI | Copa–Vargas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script>
+
+<style>
+:root {
+  --navy:#10243a;
+  --blue:#1769aa;
+  --blue2:#2585ca;
+  --pale:#eef5fb;
+  --ink:#1d2935;
+  --muted:#64748b;
+  --line:#dbe4ec;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  margin:0;width:100%;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f7fa;color:var(--ink);line-height:1.55;
+}
+button,input,select{font:inherit}
+button{
+  border:0;border-radius:8px;padding:11px 16px;
+  background:var(--blue);color:white;cursor:pointer;
+  font-weight:600;transition:.2s;
+}
+button:hover{filter:brightness(.92);transform:translateY(-1px)}
+button.secondary{background:#e8eef5;color:#18334d}
+button.danger{background:#a83232}
+button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.wrap{width:100%;max-width:1120px;margin:auto;padding:0 20px}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:14px}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:2px;
+  font-size:12px;font-weight:bold;color:#b8dcfa;
+}
+.topbar{
+  background:#0b1c2e;color:white;
+  padding:12px 0;
+}
+.topbar-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{font-weight:bold;letter-spacing:.3px}
+.admin-access{
+  background:transparent;border:1px solid #ffffff55;
+  color:white;padding:8px 12px;font-size:13px;
+}
+.hero{
+  color:white;
+  background:linear-gradient(120deg,#10243a 0%,#123e67 55%,#1769aa 100%);
+  padding:65px 0 72px;
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;width:380px;height:380px;
+  border:1px solid #ffffff18;border-radius:50%;
+  right:-100px;top:-160px;
+  box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05;
+}
+.hero-content{position:relative;z-index:1;max-width:790px}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.12;margin:14px 0 18px;
+}
+.hero p{font-size:17px;color:#e1edf8;max-width:690px;margin:0}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-buttons button{padding:13px 20px}
+.hero-buttons .light{background:white;color:var(--navy)}
+.hero-note{margin-top:22px;color:#c5d9eb;font-size:13px}
+.section{padding:48px 0}
+.section-heading{margin-bottom:24px}
+.section-heading h2{font-size:26px;margin:0 0 7px;color:var(--navy)}
+.section-heading p{margin:0;color:var(--muted)}
+.authors{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+}
+.author-card{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:20px;
+  display:flex;align-items:center;gap:20px;
+  box-shadow:0 5px 18px #10243a08;
+}
+.author-photo{
+  width:112px;height:132px;flex-shrink:0;
+  border-radius:10px;object-fit:cover;
+  background:#e7edf3;border:1px solid var(--line);
+}
+.author-card h3{margin:0 0 5px;color:var(--navy);font-size:19px}
+.author-card p{margin:0;color:var(--muted);font-size:14px}
+.author-role{color:var(--blue)!important;font-weight:bold;margin-bottom:7px!important}
+.library-section{background:#eaf1f7;padding:48px 0 60px}
+.panel{
+  background:white;border:1px solid var(--line);
+  border-radius:14px;padding:22px;margin:14px 0;
+  box-shadow:0 5px 18px #10243a08;min-width:0;
+}
+.panel h2{font-size:20px;margin:0 0 14px;color:var(--navy)}
+.bar{
+  display:flex;gap:12px;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;
+}
+.search-tools{
+  display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0;
+}
+input,select{
+  border:1px solid #cbd5e1;background:white;
+  border-radius:8px;padding:12px;width:100%;min-width:0;
+}
+label{font-size:14px;font-weight:600}
+.form-field{margin-bottom:12px}
+.status{
+  padding:11px 14px;border-radius:8px;
+  background:var(--pale);color:#164b78;
+  margin:12px 0;overflow-wrap:anywhere;font-size:14px;
+}
+.error{background:#fff0f0;color:#9b2525}
+.category-title{
+  margin:24px 0 8px;padding-bottom:8px;
+  border-bottom:2px solid #e5edf5;
+  color:var(--navy);font-size:17px;
+}
+.doc{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:15px 0;border-bottom:1px solid var(--line);
+}
+.doc-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.doc-info strong{display:block;color:#1b3148;font-size:15px}
+.doc-info small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.actions button{font-size:13px;padding:9px 12px;white-space:nowrap}
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}
+.detail-header{margin-bottom:18px}
+.detail-header h2{font-size:25px;overflow-wrap:anywhere}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.viewer{
+  margin:15px 0;padding:12px;background:#f1f5f9;
+  border:1px solid var(--line);border-radius:10px;
+  min-width:0;overflow:hidden;
+}
+.viewer iframe{width:100%;height:650px;border:0;border-radius:7px;background:white}
+.word-document{
+  background:white;color:#222;padding:35px;border-radius:7px;
+  overflow-wrap:anywhere;overflow-x:auto;line-height:1.6;
+}
+.word-document p{margin:0 0 12px}
+.word-document h1,.word-document h2,.word-document h3{color:#172b42}
+.word-document table{border-collapse:collapse;width:100%;margin:15px 0}
+.word-document td,.word-document th{border:1px solid #999;padding:7px;vertical-align:top}
+.word-document img{max-width:100%;height:auto}
+.archive-list{margin-top:12px}
+.archive-file{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px;background:white;
+  border-bottom:1px solid var(--line);border-radius:6px;margin-bottom:6px;
+}
+.archive-file-name{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.archive-file-actions{display:flex;gap:6px;flex-wrap:wrap}
+.archive-file-actions button{font-size:13px;padding:8px 10px}
+.viewer-note{color:var(--muted);font-size:13px;margin-top:8px}
+footer{
+  background:#0b1c2e;color:#d2deea;
+  text-align:center;padding:28px 15px;font-size:13px;
+}
+footer strong{color:white}
+@media(max-width:700px){
+  .wrap{padding:0 14px}
+  .hero{padding:48px 0 55px}
+  .authors{grid-template-columns:1fr}
+  .author-card{padding:15px;gap:14px}
+  .author-photo{width:92px;height:112px}
+  .search-tools{grid-template-columns:1fr}
+  .doc{align-items:flex-start;flex-direction:column}
+  .actions{width:100%}
+  .actions button{flex:1}
+  .viewer iframe{height:520px}
+  .word-document{padding:18px}
+}
+@media(max-width:420px){
+  .topbar-inner{align-items:flex-start}
+  .brand{font-size:13px}
+  .admin-access{font-size:12px;padding:7px}
+  .author-photo{width:80px;height:100px}
+  .hero-buttons{flex-direction:column}
+  .hero-buttons button{width:100%}
+  .panel{padding:15px}
+  .actions{flex-direction:column}
+  .actions button{width:100%}
+  .archive-file{align-items:flex-start;flex-direction:column}
+  .archive-file-actions{width:100%}
+  .archive-file-actions button{flex:1}
+  .viewer iframe{height:430px}
+}
+</style>
+<style>html.direct-document .hero,html.direct-document #authorsSection{display:none}html.direct-document #librarySection{padding-top:18px}</style>
+<script>if(new URLSearchParams(location.search).has('doc') || /\/A\d+\.html$/i.test(location.pathname)) document.documentElement.classList.add('direct-document');</script>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">REPOSITORIO DIGITAL · ELECTRICIDAD INDUSTRIAL</div>
+    <button id="openLogin" class="admin-access">Administración</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-content">
+    <div class="eyebrow">Proyecto Educativo Innovador</div>
+    <h1>Repositorio Digital de Anexos del PEI</h1>
+    <p>
+      Un espacio organizado para consultar la documentación,
+      los instrumentos y los materiales que forman parte del
+      Proyecto Educativo Innovador de Electricidad Industrial.
+    </p>
+    <div class="hero-buttons">
+      <button class="light" id="goLibrary">Explorar documentos</button>
+      <button class="secondary" id="goAuthors">Conocer a los autores</button>
+    </div>
+    <div class="hero-note">Consulta pública · Organización documental · Acceso digital</div>
+  </div>
+</header>
+
+<section class="section" id="authorsSection">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2>Autores del proyecto</h2>
+      <p>Responsables de la elaboración y organización de este repositorio digital.</p>
+    </div>
+
+    <div class="authors">
+      <article class="author-card">
+        <img class="author-photo" src="./jorge.jpg" alt="Fotografía de Jorge Copa"
+             onerror="this.style.display='none'">
+        <div>
+          <h3>Jorge Andres Copa Arancibia</h3>
+          <p class="author-role">Autor del proyecto</p>
+          <p>Formación docente en el área de Electricidad Industrial.</p>
+        </div>
+      </article>
+
+      <article class="author-card">
+        <img class="author-photo" src="./jose.jpg" alt="Fotografía de José Vargas"
+             onerror="this.style.display='none'">
+        <div>
+          <h3>Jose Manuel Vargas Rodriguez</h3>
+          <p class="author-role">Autor del proyecto</p>
+          <p>Formación docente en el área de Electricidad Industrial.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="library-section" id="librarySection">
+  <div class="wrap">
+
+    <div id="loginPanel" class="panel hidden">
+      <h2>Ingreso de administrador</h2>
+      <form id="loginForm">
+        <div class="form-field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" required autocomplete="username">
+        </div>
+        <div class="form-field">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" required autocomplete="current-password">
+        </div>
+        <div class="actions">
+          <button type="submit">Iniciar sesión</button>
+          <button type="button" class="secondary" id="closeLogin">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="notice" class="status">Conectando con el repositorio…</div>
+
+    <section id="adminPanel" class="panel hidden">
+      <div class="bar">
+        <h2>Administración de anexos</h2>
+        <button id="logout" class="secondary">Cerrar sesión</button>
+      </div>
+      <form id="uploadForm">
+        <div class="form-field">
+          <label for="title">Nombre del documento</label>
+          <input id="title" required maxlength="180" placeholder="Ej. Anexo 1 - Diagnóstico">
+        </div>
+        <div class="form-field">
+          <label for="category">Categoría</label>
+          <input id="category" maxlength="100" placeholder="Ej. Diagnóstico, fotografías, instrumentos">
+        </div>
+        <div class="form-field">
+          <label for="file">Seleccionar archivo</label>
+          <input id="file" type="file" required>
+        </div>
+        <button type="submit">Subir anexo</button>
+      </form>
+    </section>
+
+    <section class="panel" id="repositoryPanel">
+      <div class="bar">
+        <div>
+          <h2 style="margin-bottom:3px">Biblioteca digital</h2>
+          <div class="muted">Consulta los documentos disponibles del proyecto.</div>
+        </div>
+        <button id="refresh" class="secondary">Actualizar lista</button>
+      </div>
+
+      <div id="searchArea" class="search-tools">
+        <input id="searchInput" type="search" placeholder="Buscar por nombre o archivo…">
+        <select id="categoryFilter">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div id="documents">
+        <p class="muted">Cargando documentos…</p>
+      </div>
+    </section>
+
+    <section id="detailPanel" class="panel hidden">
+      <div class="detail-header">
+        <div class="muted" id="detailCategory">Documento</div>
+        <h2 id="detailTitle">Documento</h2>
+        <div class="muted" id="detailFilename"></div>
+      </div>
+
+      <div class="detail-actions">
+        <button id="detailDownload">Descargar documento</button>
+        <button id="detailShare" class="secondary">Compartir enlace</button>
+        <button id="backToLibrary" class="secondary">← Volver al repositorio</button>
+      </div>
+
+      <div id="detailViewer" class="viewer hidden"></div>
+      <div id="detailArchive" class="viewer hidden"></div>
+      <div id="detailMessage" class="muted"></div>
+    </section>
+
+  </div>
+</section>
+
+<footer>
+  <strong>Repositorio Digital de Anexos del PEI</strong><br>
+  Proyecto desarrollado por Copa–Vargas · Electricidad Industrial
+</footer>
+
+<script>
+(() => {
+
+  // CONFIGURACIÓN ORIGINAL DE SUPABASE: CONSERVADA
+
+  const SUPABASE_URL = "https://zszpuxhycxnnxjlgshrg.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_l3ESpJxHafXbw3091E-9Ig_ikeEDHTE";
+  const BUCKET = "pei-anexos";
+  const TABLE = "pei_documents";
+
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = id => document.getElementById(id);
+
+  let currentUser = null;
+  let isAdmin = false;
+  let allDocuments = [];
+  let selectedDocument = null;
+  let archiveLibraryPromise = null;
+
+  function message(text, error = false) {
+    $("notice").textContent = text;
+    $("notice").className = "status" + (error ? " error" : "");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[char]);
+  }
+
+  // NAVEGACIÓN DE LA PORTADA
+
+  $("goLibrary").onclick = () => {
+    $("librarySection").scrollIntoView({behavior:"smooth"});
+  };
+
+  $("goAuthors").onclick = () => {
+    $("authorsSection").scrollIntoView({behavior:"smooth"});
+  };
+
+  // ACCESO DE ADMINISTRADOR
+
+  $("openLogin").onclick = () => {
+    $("loginPanel").classList.remove("hidden");
+    $("loginPanel").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+
+  $("closeLogin").onclick = () => {
+    $("loginPanel").classList.add("hidden");
+  };
+
+  async function checkAdmin(user) {
+    if (!user) return false;
+    const {data,error} = await client.rpc("is_pei_admin");
+    if (error) {
+      console.error(error);
+      return false;
+    }
+    return data === true;
+  }
+
+  async function updateSession(session) {
+    currentUser = session?.user ?? null;
+    isAdmin = await checkAdmin(currentUser);
+
+    $("adminPanel").classList.toggle("hidden",!isAdmin);
+    $("openLogin").classList.toggle("hidden",!!currentUser);
+
+    if (currentUser && !isAdmin) {
+      message("La sesión está iniciada, pero esta cuenta no tiene permisos de administrador.",true);
+    } else if (isAdmin) {
+      message("Sesión de administrador activa.");
+    } else {
+      message("Puedes consultar y descargar los anexos disponibles.");
+    }
+
+    await loadDocuments();
+  }
+
+  $("loginForm").addEventListener("submit",async e => {
+    e.preventDefault();
+    message("Verificando acceso…");
+
+    const {data,error} = await client.auth.signInWithPassword({
+      email:$("email").value,
+      password:$("password").value
+    });
+
+    if (error) {
+      message("No se pudo iniciar sesión: "+error.message,true);
+      return;
+    }
+
+    $("loginPanel").classList.add("hidden");
+    await updateSession(data.session);
+  });
+
+  $("logout").onclick = async () => {
+    await client.auth.signOut();
+    await updateSession(null);
+  };
+
+  // ENLACES INDIVIDUALES Y COMPARTIR
+
+  function documentUrl(doc) {
+    const aliases = {"d8df3c8c-73cf-4072-9e3e-7d089a064852": "A2.html", "483de4c0-a4e7-4f13-91b6-52bc34dd5228": "A3.html", "7fb3a927-c252-4777-965a-d63718b686c6": "A4.html", "9b6ee897-80de-4394-aa2e-46c0799df2f7": "A5.html", "554ba838-0c0d-4cda-80af-60da9c6a561c": "A6.html", "3c64e911-a516-4a45-948b-8ad2b2d8df9d": "A7.html", "cbc3d5f0-8db5-483e-9484-8d53f094924d": "A8.html", "f34b8552-8f8d-4177-883e-8c721e4b2c37": "A9.html", "53c5ab06-2aeb-4dbd-a479-f094b7385d6d": "A10.html", "5bd819de-4afd-488d-8b84-215b462d219f": "A12.html", "e1aca346-d81e-4b84-91e5-589ccecfb7ba": "A11.html", "51f7c73d-1ae3-489b-bcd0-66ea3db5a134": "A16.html"};
+    if(aliases[doc.id]) return new URL(aliases[doc.id],window.location.href).href;
+    const url = new URL("index.html",window.location.href);
+    url.search = "";
+    url.searchParams.set("doc",doc.id);
+    return url.toString();
+  }
+
+  async function shareDocument(doc) {
+    const url = documentUrl(doc);
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title:doc.title || doc.file_name,
+          text:"Consulta este documento del Repositorio Digital de Anexos del PEI.",
+          url
+        });
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        message("Enlace copiado. Ya puedes compartirlo.");
+      } else {
+        window.prompt("Copia este enlace para compartir el documento:",url);
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        window.prompt("Copia este enlace para compartir el documento:",url);
+      }
+    }
+  }
+
+  function openDocument(doc) {
+    window.location.href = documentUrl(doc);
+  }
+
+  function returnToLibrary() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("doc");
+    url.searchParams.delete("id");
+    window.location.href = new URL("index.html",window.location.href).href;
+  }
+
+  // DESCARGAS
+
+  async function downloadDocument(doc) {
+    message("Preparando descarga…");
+
+    const {data:blob,error} = await client.storage
+      .from(BUCKET).download(doc.storage_path);
+
+    if (error) {
+      message("Error al descargar: "+error.message,true);
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = doc.file_name || "documento";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    message("Descarga iniciada.");
+  }
+
+  // CONVERSIÓN DE ARCHIVOS
+
+  async function fileToArrayBuffer(file) {
+    if (file instanceof ArrayBuffer) return file;
+    if (file instanceof Blob) return await file.arrayBuffer();
+    if (ArrayBuffer.isView(file)) {
+      return file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength);
+    }
+    throw new Error("No se pudo interpretar el contenido del documento.");
+  }
+
+  function safeWordContent(html) {
+    const parser = new DOMParser();
+    const parsed = parser.parseFromString(html,"text/html");
+
+    const allowed = new Set([
+      "P","BR","STRONG","B","EM","I","U","H1","H2","H3","H4",
+      "UL","OL","LI","TABLE","THEAD","TBODY","TR","TD","TH",
+      "SUP","SUB","BLOCKQUOTE","IMG"
+    ]);
+
+    function clean(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return document.createTextNode(node.textContent);
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) {
+        return document.createDocumentFragment();
+      }
+
+      if (!allowed.has(node.tagName)) {
+        const fragment = document.createDocumentFragment();
+        for (const child of node.childNodes) fragment.appendChild(clean(child));
+        return fragment;
+      }
+
+      const el = document.createElement(node.tagName.toLowerCase());
+
+      if (node.tagName==="TD" || node.tagName==="TH") {
+        for (const attr of ["colspan","rowspan"]) {
+          const value = Number(node.getAttribute(attr));
+          if (value>0 && value<=100) el.setAttribute(attr,value);
+        }
+      }
+
+      if (node.tagName==="IMG") {
+        const src = node.getAttribute("src") || "";
+        if (src.startsWith("data:image/")) {
+          el.setAttribute("src",src);
+          el.setAttribute("alt",node.getAttribute("alt") || "Imagen");
+        } else {
+          return document.createTextNode("[Imagen no disponible]");
+        }
+      }
+
+      for (const child of node.childNodes) el.appendChild(clean(child));
+      return el;
+    }
+
+    const result = document.createDocumentFragment();
+    for (const child of parsed.body.childNodes) result.appendChild(clean(child));
+    return result;
+  }
+
+  async function renderWord(file,filename,viewer) {
+    if (!window.mammoth) throw new Error("No se pudo cargar el visor Word.");
+
+    const result = await window.mammoth.convertToHtml({
+      arrayBuffer:await fileToArrayBuffer(file)
+    });
+
+    const paper = document.createElement("div");
+    paper.className = "word-document";
+    paper.appendChild(safeWordContent(result.value));
+
+    const note = document.createElement("p");
+    note.className = "viewer-note";
+    note.textContent = "Vista previa de Word: "+filename+
+      ". La presentación puede diferir ligeramente del documento original.";
+
+    viewer.innerHTML = "";
+    viewer.append(paper,note);
+    viewer.classList.remove("hidden");
+  }
+
+  // VISUALIZACIÓN PDF Y OTROS FORMATOS
+
+  function getPreviewMime(filename) {
+    const ext = filename.split(".").pop().toLowerCase();
+    const types = {
+      pdf:"application/pdf",jpg:"image/jpeg",jpeg:"image/jpeg",
+      png:"image/png",gif:"image/gif",webp:"image/webp",
+      bmp:"image/bmp",txt:"text/plain",csv:"text/plain",
+      json:"application/json"
+    };
+    return types[ext] || null;
+  }
+
+  async function showDocumentPreview(doc,viewer) {
+    const ext = (doc.file_name || "").split(".").pop().toLowerCase();
+
+    if (ext==="pdf") {
+      const {data} = client.storage.from(BUCKET).getPublicUrl(doc.storage_path);
+      const iframe = document.createElement("iframe");
+      iframe.src = data.publicUrl;
+      iframe.title = "Vista previa de "+doc.file_name;
+      iframe.loading = "lazy";
+      viewer.innerHTML = "";
+      viewer.appendChild(iframe);
+      viewer.classList.remove("hidden");
+      return true;
+    }
+
+    if (ext==="docx") {
+      const {data,error} = await client.storage.from(BUCKET).download(doc.storage_path);
+      if (error) throw error;
+      await renderWord(data,doc.file_name,viewer);
+      return true;
+    }
+
+    if (["jpg","jpeg","png","gif","webp","bmp","txt","csv","json"].includes(ext)) {
+      const {data,error} = await client.storage.from(BUCKET).download(doc.storage_path);
+      if (error) throw error;
+
+      const url = URL.createObjectURL(data);
+      viewer.innerHTML = "";
+
+      if (["jpg","jpeg","png","gif","webp","bmp"].includes(ext)) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = doc.file_name;
+        img.style="max-width:100%;height:auto;display:block;margin:auto";
+        viewer.appendChild(img);
+      } else {
+        const iframe = document.createElement("iframe");
+        iframe.src = url;
+        iframe.title = doc.file_name;
+        viewer.appendChild(iframe);
+      }
+
+      viewer.classList.remove("hidden");
+      return true;
+    }
+
+    return false;
+  }
+
+  // LECTOR ZIP Y RAR
+
+  async function getArchiveLibrary() {
+    if (!archiveLibraryPromise) {
+      archiveLibraryPromise = (async()=>{
+        const module = await import("https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/+esm");
+        const Archive = module.Archive;
+        if (!Archive) throw new Error("No se pudo cargar el lector de comprimidos.");
+        Archive.init({workerUrl:"./worker-bundle.js"});
+        return Archive;
+      })();
+    }
+    return archiveLibraryPromise;
+  }
+
+  function flattenArchiveTree(tree,prefix="",result=[]) {
+    if (!tree || typeof tree!=="object") return result;
+
+    for (const [name,value] of Object.entries(tree)) {
+      const path = prefix ? prefix+"/"+name : name;
+
+      if (value && typeof value.extract==="function") {
+        result.push({name:path,compressedFile:value});
+      } else if (value && typeof value==="object") {
+        flattenArchiveTree(value,path,result);
+      }
+    }
+    return result;
+  }
+
+  async function previewArchiveFile(file,filename,viewer) {
+    const ext = filename.split(".").pop().toLowerCase();
+
+    if (ext==="docx") {
+      await renderWord(file,filename,viewer);
+      return;
+    }
+
+    if (ext==="doc") {
+      throw new Error("El formato .doc antiguo está disponible para descarga, pero no tiene vista previa directa.");
+    }
+
+    const mime = getPreviewMime(filename);
+    if (!mime) throw new Error("Este formato no tiene vista previa. Puedes descargarlo.");
+
+    const blob = file instanceof Blob ? file : new Blob([file],{type:mime});
+    const url = URL.createObjectURL(blob);
+    viewer.innerHTML = "";
+
+    if (mime.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = filename;
+      img.style="max-width:100%;height:auto;display:block;margin:auto";
+      viewer.appendChild(img);
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = url;
+      iframe.title = filename;
+      viewer.appendChild(iframe);
+    }
+
+    viewer.classList.remove("hidden");
+  }
+
+  async function openArchive(doc,container) {
+    container.classList.remove("hidden");
+    container.innerHTML='<p class="muted">Descargando y leyendo el archivo comprimido…</p>';
+
+    try {
+      const {data:blob,error} = await client.storage.from(BUCKET).download(doc.storage_path);
+      if (error) throw error;
+
+      const Archive = await getArchiveLibrary();
+      const archive = await Archive.open(blob);
+      const tree = await archive.getFilesObject();
+      const files = flattenArchiveTree(tree);
+
+      container.innerHTML="";
+
+      if (!files.length) {
+        container.textContent="No se encontraron archivos dentro del comprimido.";
+        return;
+      }
+
+      const heading = document.createElement("strong");
+      heading.textContent="Contenido del archivo ("+files.length+" elementos)";
+      container.appendChild(heading);
+
+      const list = document.createElement("div");
+      list.className="archive-list";
+
+      const viewer = document.createElement("div");
+      viewer.className="viewer hidden";
+
+      for (const entry of files) {
+        const row = document.createElement("div");
+        row.className="archive-file";
+
+        const name = document.createElement("div");
+        name.className="archive-file-name";
+        name.textContent="📄 "+entry.name;
+
+        const actions = document.createElement("div");
+        actions.className="archive-file-actions";
+
+        const view = document.createElement("button");
+        view.textContent="Ver";
+        view.onclick=async()=>{
+          try {
+            message("Preparando vista previa…");
+            const extracted = await entry.compressedFile.extract();
+            await previewArchiveFile(extracted,entry.name,viewer);
+            message("Archivo abierto dentro del repositorio.");
+          } catch(error) {
+            message(error.message || "No se pudo visualizar este archivo.",true);
+          }
+        };
+
+        const download = document.createElement("button");
+        download.textContent="Descargar";
+        download.className="secondary";
+        download.onclick=async()=>{
+          try {
+            const extracted = await entry.compressedFile.extract();
+            const blob = extracted instanceof Blob ? extracted : new Blob([extracted]);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href=url;
+            a.download=entry.name.split("/").pop();
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(()=>URL.revokeObjectURL(url),3000);
+            message("Descarga del archivo extraído iniciada.");
+          } catch(error) {
+            message("No se pudo extraer el archivo seleccionado.",true);
+          }
+        };
+
+        actions.append(view,download);
+        row.append(name,actions);
+        list.appendChild(row);
+      }
+
+      container.append(list,viewer);
+      message("Contenido del comprimido cargado correctamente.");
+
+    } catch(error) {
+      console.error(error);
+      container.innerHTML='<p class="muted">No se pudo leer el archivo. Comprueba que no esté dañado, protegido con contraseña o que use un formato no compatible.</p>';
+      message("Error al abrir el comprimido: "+(error.message || "formato no compatible"),true);
+    }
+  }
+
+  // VISTA INDIVIDUAL DEL DOCUMENTO
+
+  async function renderDetail(doc) {
+    selectedDocument = doc;
+    document.documentElement.classList.add("direct-document");
+
+    $("repositoryPanel").classList.add("hidden");
+    $("searchArea").classList.add("hidden");
+    $("detailPanel").classList.remove("hidden");
+
+    $("detailTitle").textContent=doc.title || doc.file_name;
+    $("detailCategory").textContent=doc.category || "Anexo";
+    $("detailFilename").textContent=doc.file_name || "";
+
+    $("detailViewer").innerHTML="";
+    $("detailViewer").classList.add("hidden");
+    $("detailArchive").innerHTML="";
+    $("detailArchive").classList.add("hidden");
+
+    $("detailDownload").onclick=()=>downloadDocument(doc);
+    $("detailShare").onclick=()=>shareDocument(doc);
+    $("backToLibrary").onclick=returnToLibrary;
+
+    $("detailMessage").textContent="Cargando documento…";
+    $("detailPanel").scrollIntoView({block:"start"});
+    const ext=(doc.file_name || "").split(".").pop().toLowerCase();
+
+    try {
+      if (ext==="zip" || ext==="rar") {
+        await openArchive(doc,$("detailArchive"));
+        $("detailMessage").textContent="Puedes consultar los archivos que contiene este comprimido y descargar cada uno por separado.";
+      } else {
+        const shown=await showDocumentPreview(doc,$("detailViewer"));
+        $("detailMessage").textContent=shown
+          ? "Vista previa del documento. Puedes descargar el archivo original."
+          : "Este formato no dispone de vista previa en el navegador. Utiliza el botón de descarga para abrirlo en tu dispositivo.";
+      }
+    } catch(error) {
+      console.error(error);
+      $("detailMessage").textContent="No se pudo generar la vista previa. Puedes intentar descargar el documento.";
+    }
+
+    $("detailPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  // FILTROS Y CATEGORÍAS
+
+  function updateCategoryFilter() {
+    const select=$("categoryFilter");
+    const current=select.value;
+    const categories=[...new Set(allDocuments.map(d=>(d.category || "Anexo").trim()))]
+      .sort((a,b)=>a.localeCompare(b,"es"));
+
+    select.innerHTML='<option value="">Todas las categorías</option>';
+
+    for (const category of categories) {
+      const option=document.createElement("option");
+      option.value=category;
+      option.textContent=category;
+      select.appendChild(option);
+    }
+
+    if (categories.includes(current)) select.value=current;
+  }
+
+  function renderDocuments() {
+    const box=$("documents");
+    const search=$("searchInput").value.trim().toLowerCase();
+    const category=$("categoryFilter").value;
+
+    const filtered=allDocuments.filter(doc=>{
+      const title=(doc.title || "").toLowerCase();
+      const filename=(doc.file_name || "").toLowerCase();
+      const cat=(doc.category || "Anexo").trim();
+      const matchesText=title.includes(search) || filename.includes(search);
+      const matchesCategory=!category || cat===category;
+      return matchesText && matchesCategory;
+    });
+
+    box.innerHTML="";
+
+    if (!filtered.length) {
+      box.innerHTML='<div class="empty">No se encontraron documentos con esos criterios.</div>';
+      return;
+    }
+
+    const groups={};
+
+    for (const doc of filtered) {
+      const cat=(doc.category || "Anexo").trim();
+      if (!groups[cat]) groups[cat]=[];
+      groups[cat].push(doc);
+    }
+
+    const orderedCategories=Object.keys(groups).sort((a,b)=>a.localeCompare(b,"es"));
+
+    for (const cat of orderedCategories) {
+      const heading=document.createElement("h3");
+      heading.className="category-title";
+      heading.textContent=cat+" ("+groups[cat].length+")";
+      box.appendChild(heading);
+
+      for (const doc of groups[cat]) {
+        const item=document.createElement("div");
+        item.className="doc";
+
+        const left=document.createElement("div");
+        left.className="doc-info";
+
+        const name=document.createElement("strong");
+        name.textContent=doc.title || doc.file_name;
+
+        const details=document.createElement("small");
+        details.textContent=doc.file_name || "Archivo";
+
+        left.append(name,details);
+
+        const actions=document.createElement("div");
+        actions.className="actions";
+
+        const open=document.createElement("button");
+        open.textContent="Abrir documento";
+        open.onclick=()=>openDocument(doc);
+
+        const share=document.createElement("button");
+        share.textContent="Compartir";
+        share.className="secondary";
+        share.onclick=()=>shareDocument(doc);
+
+        const download=document.createElement("button");
+        download.textContent="Descargar";
+        download.className="secondary";
+        download.onclick=()=>downloadDocument(doc);
+
+        actions.append(open,share,download);
+
+        if (isAdmin) {
+          const del=document.createElement("button");
+          del.textContent="Eliminar";
+          del.className="danger";
+          del.onclick=()=>deleteDocument(doc);
+          actions.appendChild(del);
+        }
+
+        item.append(left,actions);
+        box.appendChild(item);
+      }
+    }
+  }
+
+  $("searchInput").addEventListener("input",renderDocuments);
+  $("categoryFilter").addEventListener("change",renderDocuments);
+
+  // CARGAR DOCUMENTOS
+
+  async function loadDocuments() {
+    const box=$("documents");
+    box.innerHTML='<p class="muted">Cargando documentos…</p>';
+
+    const {data,error}=await client.from(TABLE)
+      .select("*").order("created_at",{ascending:false});
+
+    if (error) {
+      box.innerHTML='<p class="muted">No se pudieron cargar los documentos. Verifica la configuración de lectura.</p>';
+      console.error(error);
+      return;
+    }
+
+    allDocuments=data || [];
+    updateCategoryFilter();
+    renderDocuments();
+
+    const requestedId=new URLSearchParams(window.location.search).get("doc");
+
+    if (requestedId) {
+      const doc=allDocuments.find(d=>String(d.id)===requestedId);
+
+      if (doc) {
+        await renderDetail(doc);
+      } else {
+        $("detailPanel").classList.add("hidden");
+        $("repositoryPanel").classList.remove("hidden");
+        $("searchArea").classList.remove("hidden");
+        message("El documento solicitado no existe o ya no está disponible.",true);
+      }
+    } else {
+      $("detailPanel").classList.add("hidden");
+      $("repositoryPanel").classList.remove("hidden");
+      $("searchArea").classList.remove("hidden");
+    }
+  }
+
+  $("refresh").onclick=loadDocuments;
+
+  // ELIMINAR DOCUMENTOS
+
+  async function deleteDocument(doc) {
+    if (!confirm("¿Eliminar este anexo definitivamente?")) return;
+
+    const {error:storageError}=await client.storage.from(BUCKET)
+      .remove([doc.storage_path]);
+
+    if (storageError) {
+      message("No se pudo eliminar el archivo: "+storageError.message,true);
+      return;
+    }
+
+    const {error}=await client.from(TABLE).delete().eq("id",doc.id);
+
+    if (error) {
+      message("Archivo eliminado, pero no se pudo borrar su registro: "+error.message,true);
+      return;
+    }
+
+    message("Anexo eliminado.");
+    await loadDocuments();
+  }
+
+  // SUBIR DOCUMENTOS
+
+  $("uploadForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+
+    if (!isAdmin) {
+      message("No tienes permisos de administrador.",true);
+      return;
+    }
+
+    const file=$("file").files[0];
+    if (!file) return;
+
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path=Date.now()+"_"+safeName;
+
+    message("Subiendo archivo…");
+
+    const {error:upError}=await client.storage.from(BUCKET)
+      .upload(path,file,{upsert:false});
+
+    if (upError) {
+      message("Error al subir: "+upError.message,true);
+      return;
+    }
+
+    const {error:dbError}=await client.from(TABLE).insert({
+      title:$("title").value.trim(),
+      category:$("category").value.trim() || "Anexo",
+      file_name:file.name,
+      storage_path:path,
+      uploaded_by:currentUser.id
+    });
+
+    if (dbError) {
+      await client.storage.from(BUCKET).remove([path]);
+      message("No se pudo registrar el documento: "+dbError.message,true);
+      return;
+    }
+
+    $("uploadForm").reset();
+    message("Anexo publicado correctamente.");
+    await loadDocuments();
+  });
+
+  // CAMBIOS DE SESIÓN E INICIO
+
+  client.auth.onAuthStateChange((_event,session)=>{
+    setTimeout(()=>updateSession(session),0);
+  });
+
+  (async()=>{
+    if (!SUPABASE_ANON_KEY) {
+      message("Falta configurar la clave pública de Supabase.",true);
+      return;
+    }
+
+    const {data}=await client.auth.getSession();
+    await updateSession(data.session);
+  })();
+
+})();
+</script>
+</body>
+</html>
